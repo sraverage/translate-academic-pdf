@@ -1,0 +1,104 @@
+% Standardized academic PT-BR preamble preventing verified pdflatex pitfalls.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.4cm, headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{stmaryrd}
+% Prevent bold math font substitution warnings from stmaryrd.
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
+\usepackage{bm}
+\usepackage{nicefrac}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{placeins}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{qiforange}{RGB}{225, 115, 0}
+\definecolor{qiflime}{RGB}{110, 165, 15}
+\definecolor{linkblue}{RGB}{25, 65, 160}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkblue,
+    citecolor=linkblue,
+    urlcolor=linkblue
+}
+
+\captionsetup{
+    font={small},
+    labelfont={sf,bf},
+    textfont={rm},
+    justification=centering,
+    singlelinecheck=true
+}
+\captionsetup[subfigure]{
+    font={footnotesize},
+    labelfont={rm},
+    justification=justified,
+    singlelinecheck=false
+}
+
+% Odd/even running headers prevent collisions between long titles and sections.
+\newcommand{\academicrunningtitle}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\ifodd\value{page}\else\small\sffamily\bfseries\academicrunningtitle\fi}
+\fancyhead[R]{\ifodd\value{page}\small\sffamily\nouppercase{\rightmark}\fi}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\hspace{0.5em}#1}}
+\interfootnotelinepenalty=10000
+\raggedbottom
+
+\newtheoremstyle{qifplain}
+  {8pt}{8pt}
+  {\normalfont}
+  {}
+  {\bfseries}
+  {}
+  {0.5em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+
+\theoremstyle{qifplain}
+\newtheorem{definition}{Definição}
+\newtheorem{lemma}[definition]{Lema}
+\newtheorem{corollary}[definition]{Corolário}
+\newtheorem{theorem}[definition]{Teorema}
+\newtheorem{proposition}[definition]{Proposição}
+\newtheorem{example}[definition]{Exemplo}
+\newtheorem{remark}[definition]{Observação}
+\newtheorem{exercise}{Exercício}
+
+% Keep QED square flush-right even at end of display equations or justified paragraphs.
+\newcommand{\qifqed}{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil$\square$\parfillskip=0pt\finalhyphendemerits=0\par}
+
+\newcommand{\Dist}{\mathbb{D}}
+\newcommand{\state}[1]{\bm{#1}}
+\newcommand{\pchoice}[1]{\mathbin{{}_{#1}\!\oplus}}
+\newcommand{\srefines}{\sqsubseteq_\circ}
+\newcommand{\refines}{\sqsubseteq}
+\newcommand{\mat}[1]{\mathsf{#1}}
+\newcommand{\chantype}{\rightarrowtriangle}
+\newcommand{\CVX}{\textsf{\textbf{CVX}}}
+\newcommand{\DPI}{\textit{DPI}}
+\newcommand{\QIF}{\textit{QIF}}
+
+% Place TikZ overlays in normalized [0,1]^2 coordinates directly over any cropped figure.
+\newenvironment{annotatedfig}[2][0.75\textwidth]{%
+  \begin{tikzpicture}[callout/.style={font=\footnotesize\sffamily, align=center}]%
+    \node[anchor=south west, inner sep=0] (image) at (0,0) {\includegraphics[width=#1]{#2}};%
+    \begin{scope}[x={(image.south east)}, y={(image.north west)}]%
+}{%
+    \end{scope}%
+  \end{tikzpicture}%
+}
